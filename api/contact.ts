@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "@vercel/node";
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (char) => {
