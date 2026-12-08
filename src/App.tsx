@@ -1,5 +1,5 @@
 import { useScrollReveal } from "./hooks/useScrollReveal";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { m, LazyMotion, domAnimation, MotionConfig, AnimatePresence, useInView } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import {
   SiHtml5,
@@ -78,7 +78,7 @@ const PROJECTS: Project[] = [
     id: "1",
     title: "Portfólio Profissional de Saxofonista",
     description: "Site desenvolvido para apresentar o trabalho artístico de forma profissional.",
-    image: "assets/sax-site.png",
+    image: "/assets/sax-site.webp",
     category: "Site Institucional",
     problem: "Dificuldade em apresentar o trabalho artístico de forma profissional e centralizar informações como eventos, repertório e contato em um único lugar.",
     result: "Criação de um site moderno e responsivo que fortalece a presença digital, facilita o contato com clientes e valoriza a imagem profissional do artista.",
@@ -90,7 +90,7 @@ const PROJECTS: Project[] = [
     id: "rj-seguranca",
     title: "RJ Segurança e Informática",
     description: "Site institucional desenvolvido para empresa de segurança eletrônica.",
-    image: "assets/rj-seguranca.png", // 👈 usa print do seu site
+    image: "/assets/rj-seguranca.webp", // 👈 usa print do seu site
     category: "site Institucional",
     problem: "Necessidade de comunicar uma proposta de saúde de forma clara, moderna e confiável para atrair e engajar usuários.",
     result: "Criação de uma interface elegante e estratégica que transmite autoridade, melhora a experiência do usuário e aumenta o engajamento com a plataforma.",
@@ -102,7 +102,7 @@ const PROJECTS: Project[] = [
     id: "iron-glow",
     title: "Landing Page para Advogados",
     description: "Página de apresentação para Advogados e Escritórios de advocacia.",
-    image: "assets/capa-advogado.png",
+    image: "/assets/capa-advogado.webp",
     category: "Landing Page",
     problem: "Página de apresentação para Advogados.",
     result: "Desenvolvimento de uma interface responsiva com design premium, animações suaves, navegação intuitiva e CTAs estrategicamente posicionados para aumentar a conversão de visitantes em novos clientes.",
@@ -114,7 +114,7 @@ const PROJECTS: Project[] = [
     id: "Site para Corretor",
     title: "Rafael Corretor imobiliário",
     description: "Plataforma imobiliária moderna com foco em imóveis de alto padrão.",
-    image: "assets/site-corretor.png",
+    image: "/assets/site-corretor.webp",
     category: "Plataforma Imobiliária",
     problem: "Necessidade de criar uma presença digital premium capaz de transmitir sofisticação, confiança e facilitar a visualização dos imóveis.",
     result: "Desenvolvimento de uma interface moderna e cinematográfica que melhora a experiência do usuário, valoriza os imóveis e fortalece a percepção da marca.",
@@ -127,7 +127,7 @@ const PROJECTS: Project[] = [
     id: "inibgold-saude",
     title: "Inibgold",
     description: "Landing page premium desenvolvida para divulgação e venda de encapsulados.",
-    image: "assets/Inibgold-site.png",
+    image: "/assets/Inibgold-site.webp",
     category: "Landing Page de Produto",
     problem: "Necessidade de criar uma presença digital estratégica para apresentar o produto de forma confiável, moderna e persuasiva, aumentando o interesse e as conversões.",
     result: "Desenvolvimento de uma interface elegante e otimizada para vendas, fortalecendo a autoridade da marca e melhorando a experiência do usuário durante a navegação.",
@@ -140,7 +140,7 @@ const PROJECTS: Project[] = [
     title: "Descomplica Aprovações",
     description:
       "Landing page desenvolvida para o Lançamento da Plataforma.",
-    image: "assets/capa-descomplica.png",
+    image: "/assets/capa-descomplica.webp",
     category: "Landing Page",
     problem:
       "Criar uma presença digital profissional que transmitisse credibilidade, destacasse os serviços oferecidos e proporcionasse uma experiência moderna para potenciais clientes.",
@@ -192,8 +192,8 @@ const TESTIMONIALS: Testimonial[] = [
     id: "1",
     name: "Fernanda",
     role: "CEO da RJ Segurança e Informática",
-    avatar: "/assets/foto-fernanda.jpeg",
-    image: "/assets/performance-Rj.jpeg",
+    avatar: "/assets/foto-fernanda.webp",
+    image: "/assets/performance-Rj.webp",
     content: "Álefe, quero agradecer e expressar minha gratidão pelo excelente trabalho realizado na criação do nosso site. ficou simplesmente perfeito e superou nossas expectativas.",
     rating: 5,
     highlightMetric: "+45% de Conversão"
@@ -202,8 +202,8 @@ const TESTIMONIALS: Testimonial[] = [
     id: "2",
     name: "Gustavo Farias",
     role: "Gestor de Projetos e Inovação",
-    avatar: "/assets/foto-gustavo.jpeg",
-    image: "/assets/performance-descomp.png",
+    avatar: "/assets/foto-gustavo.webp",
+    image: "/assets/performance-descomp.webp",
     content: "Cara, ficou muito bom! Era exatamente o que a gente precisava. A página ficou profissional, rápida e conseguiu explicar nossa proposta de uma forma muito mais clara. Gostei bastante principalmente de como ficou no celular. Com certeza vai ajudar bastante na divulgação do Descomplicando Aprovações.",
     rating: 5,
     highlightMetric: "60 FPS em Tempo Real"
@@ -212,8 +212,8 @@ const TESTIMONIALS: Testimonial[] = [
     id: "3",
     name: "Rafael Corretor",
     role: "Corretor de Imóveis",
-    avatar: "/assets/foto-rafa.jpeg",
-    image: "/assets/performance-imoveis.png",
+    avatar: "/assets/foto-rafa.webp",
+    image: "/assets/performance-imoveis.webp",
     content: "O Álefe entendeu exatamente o que eu precisava e conseguiu transformar minha ideia em um site moderno, organizado e profissional. Agora tenho uma ferramenta muito melhor para apresentar meus imóveis, transmitir confiança e facilitar o contato com novos clientes pelo WhatsApp.",
     rating: 5,
     highlightMetric: "UI/UX & Streaming IA"
@@ -318,16 +318,16 @@ const TECHNOLOGIES = [
 
 const SectionHeading = ({ children, subtitle }: { children: ReactNode, subtitle?: string }) => (
   <div className="mb-12">
-    <motion.h2
+    <m.h2
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       className="text-4xl md:text-5xl font-display font-bold mb-4"
     >
       {children}
-    </motion.h2>
+    </m.h2>
     {subtitle && (
-      <motion.p
+      <m.p
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -335,9 +335,9 @@ const SectionHeading = ({ children, subtitle }: { children: ReactNode, subtitle?
         className="text-zinc-400 text-lg max-w-2xl"
       >
         {subtitle}
-      </motion.p>
+      </m.p>
     )}
-    <motion.div
+    <m.div
       initial={{ width: 0 }}
       whileInView={{ width: 80 }}
       viewport={{ once: true }}
@@ -347,18 +347,38 @@ const SectionHeading = ({ children, subtitle }: { children: ReactNode, subtitle?
   </div>
 );
 const GlobalVideoBackground = () => {
+  // O vídeo só é carregado em telas médias/grandes, sem "reduzir movimento" e sem economia de dados.
+  // Nos demais casos fica apenas a imagem estática (poster).
+  const [showVideo, setShowVideo] = useState(false);
+
+  useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const wideScreen = window.matchMedia("(min-width: 768px)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setShowVideo(wideScreen && !reducedMotion && !connection?.saveData);
+  }, []);
 
   return (
-    <div className="fixed inset-0 z-0 overflow-hidden">
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="w-full h-full object-cover opacity-100"
-      >
-        <source src="./assets/video-programin.mp4" type="video/mp4" />
-      </video>
+    <div className="fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <img
+        src="/assets/video-bg-poster.webp"
+        alt=""
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      {showVideo && (
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/assets/video-bg-poster.webp"
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src="/assets/video-bg.mp4" type="video/mp4" />
+        </video>
+      )}
 
       {/* Overlay */}
       <div className="absolute inset-0 bg-black/80" />
@@ -410,8 +430,11 @@ const Navbar = () => {
           <div className="relative flex items-center gap-3">
             {/* Logo */}
             <img
-              src="./assets/logositecode.webp"
-              alt="DevFront Logo"
+              src="/assets/logo.webp"
+              alt="Logo Alefecode"
+              width={112}
+              height={108}
+              fetchPriority="high"
               className="h-9 w-auto object-contain shrink-0"
             />
 
@@ -472,7 +495,7 @@ const Navbar = () => {
       )}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -507,7 +530,7 @@ const Navbar = () => {
                 </a>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </nav>
@@ -517,7 +540,7 @@ const Navbar = () => {
 
 const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -529,7 +552,11 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
         {/* IMAGE */}
         <img
           src={project.image}
-          alt={project.title}
+          alt={`Captura de tela do projeto ${project.title}`}
+          width={960}
+          height={488}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-contain bg-black transition-transform duration-500 group-hover:scale-105"
         />
 
@@ -569,7 +596,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
           </a>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 declare global {
@@ -609,16 +636,15 @@ export default function App() {
 
   const [formState, setFormState] = useState<
     'idle' | 'loading' | 'success'>('idle');
+  const [formError, setFormError] = useState<string | null>(null);
 
   const handleContactSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log("SUBMIT DISPARADO");
     setFormState('loading');
+    setFormError(null);
 
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
-
-    console.log("dados enviados:", data);
 
     try {
       const res = await fetch("/api/contact", {
@@ -627,33 +653,30 @@ export default function App() {
         body: JSON.stringify(data),
       });
 
-      console.log("status:", res.status);
+      if (res.ok) {
+        setFormState('success');
 
-        if (res.ok) {
-          setFormState('success');
-
-          // Registra o envio do formulário no Google Analytics
-          if (typeof window.gtag === 'function') {
-            window.gtag('event', 'form_submit', {
-              form_name: 'formulario_contato',
-            });
-          }
-
-          alert("Mensagem enviada 🚀");
-        } else {
-        console.error("Erro no servidor");
-        setFormState('idle');
+        // Registra o envio do formulário no Google Analytics
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'form_submit', {
+            form_name: 'formulario_contato',
+          });
+        }
+        return;
       }
 
-    } catch (err) {
-      console.error("erro:", err);
+      const body = await res.json().catch(() => null) as { error?: string } | null;
+      setFormError(body?.error ?? "Não foi possível enviar a mensagem. Tente novamente.");
+      setFormState('idle');
+    } catch {
+      setFormError("Falha de conexão. Verifique sua internet e tente novamente.");
       setFormState('idle');
     }
   };
 
   return (
-
-    <>
+    <LazyMotion features={domAnimation} strict>
+    <MotionConfig reducedMotion="user">
       <GlobalVideoBackground />
 
       <div className="relative z-10 min-h-screen bg-transparent text-white">
@@ -666,7 +689,7 @@ export default function App() {
           <div className="absolute top-1/4 -left-20 w-96 h-96 bg-blue-500/18 blur-[140px] rounded-full" />
           <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-500/10 blur-[140px] rounded-full" />
           <div className="max-w-7xl mx-auto w-full text-center">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8 }}
@@ -679,9 +702,9 @@ export default function App() {
                 </span>
                 <span>Disponível para projetos</span>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.h1
+            <m.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
@@ -695,8 +718,8 @@ export default function App() {
               <br />
 
               experiências digitais
-            </motion.h1>
-            <motion.p
+            </m.h1>
+            <m.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
@@ -704,9 +727,9 @@ export default function App() {
             >
               Construindo experiências digitais excepcionais através de código limpo,
               performance extrema e design centrado no usuário.
-            </motion.p>
+            </m.p>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
@@ -719,10 +742,10 @@ export default function App() {
               <a href="#contato" className="w-full sm:w-auto border border-white/10 py-4 px-10 rounded-full font-bold text-lg hover:bg-white/5 transition-all">
                 Entrar em contato
               </a>
-            </motion.div>
+            </m.div>
           </div>
 
-          <motion.div
+          <m.div
             animate={{ y: [0, 10, 0] }}
             transition={{ repeat: Infinity, duration: 2 }}
             className="absolute bottom-10 left-1/2 -translate-x-1/2 text-zinc-500"
@@ -730,12 +753,12 @@ export default function App() {
             <div className="w-6 h-10 border-2 border-zinc-700 rounded-full flex justify-center p-1">
               <div className="w-1 h-2 bg-primary hover:bg-blue-600 transition-all duration-300 rounded-full" />
             </div>
-          </motion.div>
+          </m.div>
 
         </section>
         <section className="py-24 px-6 bg-transparent">
           {/* Carrossel infinito de tecnologias */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -745,7 +768,7 @@ export default function App() {
             <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
             <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-            <motion.div
+            <m.div
               className="flex gap-4 w-max"
               animate={{ x: ["0%", "-50%"] }}
               transition={{
@@ -772,8 +795,8 @@ export default function App() {
                 </div>
               );
             })}
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         </section>
 
       {/* Seção de Estatísticas / Resultados */}
@@ -784,7 +807,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto relative z-10 text-center">
           
           {/* Header */}
-          <motion.div 
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -800,10 +823,10 @@ export default function App() {
             <p className="text-zinc-400 text-sm md:text-base leading-relaxed max-w-2xl font-light">
               Cada projeto entregue representa meu compromisso com qualidade, performance e resultados.
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Cards Flex Container */}
-          <motion.div 
+          <m.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
@@ -840,7 +863,7 @@ export default function App() {
                 title: "Suporte"
               }
             ].map((card, idx) => (
-              <motion.div 
+              <m.div
                 key={idx}
                 variants={{
                   hidden: { opacity: 0, y: 25 },
@@ -855,9 +878,9 @@ export default function App() {
                 <h4 className="text-white text-sm font-semibold transition-colors group-hover:text-primary duration-300 text-center w-auto">
                   {card.title}
                 </h4>
-              </motion.div>
+              </m.div>
             ))}
-          </motion.div>
+          </m.div>
 
         </div>
       </section>
@@ -906,7 +929,7 @@ export default function App() {
                   { icon: <ShieldCheck className="text-cyan-400" />, title: "Garantia de Qualidade", list: ["Testes Manuais", "Testes Automatizados", "Cypress & Selenium", "Validação E2E"] }
 
                 ].map((skill, i) => (
-                  <motion.div
+                  <m.div
                     key={skill.title}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -922,7 +945,7 @@ export default function App() {
                         <span>{item}</span>
                       </li>)}
                     </ul>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
             </div>
@@ -951,7 +974,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="flex flex-col items-center text-center mb-16">
             {/* Badge */}
-            <motion.div 
+            <m.div
               initial={{ opacity: 0, y: -10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -960,10 +983,10 @@ export default function App() {
             >
               <Quote size={12} className="text-primary fill-primary/30" />
               <span>Depoimentos Reais</span>
-            </motion.div>
+            </m.div>
 
             {/* Title */}
-            <motion.h2 
+            <m.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -971,10 +994,10 @@ export default function App() {
               className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-tight leading-[1.15] text-white mb-4"
             >
               O que dizem sobre meus projetos
-            </motion.h2>
+            </m.h2>
 
             {/* Subtitle */}
-            <motion.p 
+            <m.p
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -982,13 +1005,13 @@ export default function App() {
               className="text-zinc-400 text-sm md:text-base leading-relaxed max-w-2xl font-light"
             >
               A satisfação de fundadores, líderes técnicos e clientes com soluções focadas em alta performance, UX refinada e entrega ágil.
-            </motion.p>
+            </m.p>
           </div>
 
           {/* Testimonial Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {TESTIMONIALS.map((item, idx) => (
-              <motion.div
+              <m.div
                 key={item.id}
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -1001,7 +1024,12 @@ export default function App() {
                   {/* Screenshot / Project Image */}
                   <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-4 border border-white/[0.08] bg-zinc-950">
                     <img 
-                      src={item.image} 
+                      src={item.image}
+                      alt={`Resultado de performance do projeto de ${item.name}`}
+                      width={1043}
+                      height={578}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
@@ -1015,8 +1043,12 @@ export default function App() {
                 {/* Client Photo & Information */}
                 <div className="pt-3 border-t border-white/[0.06] flex items-center space-x-3">
                   <img 
-                    src={item.avatar} 
-                    alt={item.name} 
+                    src={item.avatar}
+                    alt={`Foto de ${item.name}`}
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                    decoding="async"
                     className="w-10 h-10 rounded-full object-cover ring-2 ring-primary/20 group-hover:ring-primary/60 transition-all duration-300"
                   />
                   <div>
@@ -1028,7 +1060,7 @@ export default function App() {
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -1041,8 +1073,8 @@ export default function App() {
 
           <div className="space-y-0 relative before:absolute before:left-1/2 before:-translate-x-1/2 before:top-0 before:h-full before:w-[2px] before:bg-gradient-to-b before:from-primary before:via-blue-500 before:to-transparent">
             {EXPERIENCES.map((exp, i) => (
-              <motion.div
-                key={exp.company}
+              <m.div
+                key={`${exp.company}-${exp.period}`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -1060,7 +1092,7 @@ export default function App() {
                     <p className="text-zinc-400 text-sm leading-relaxed">{exp.description}</p>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </section>
@@ -1069,27 +1101,27 @@ export default function App() {
         <section id="contato" className="py-24 px-6 bg-gradient-to-b from-transparent to-blue-400/5">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16">
-              <motion.h2
+              <m.h2
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="text-5xl md:text-7xl font-display font-extrabold mb-6"
               >
                 Vamos <span className="text-blue-500 italic">criar</span> algo <br /> extraordinário?
-              </motion.h2>
+              </m.h2>
               <p className="text-zinc-400 text-lg">
                 Estou aberto a novas oportunidades e parcerias.
               </p>
             </div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               className="bg-zinc-900 rounded-3xl border border-white/5 p-8 md:p-12 shadow-2xl"
             >
               {formState === 'success' ? (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   className="text-center py-20"
@@ -1107,7 +1139,7 @@ export default function App() {
                   >
                     Enviar outra mensagem
                   </button>
-                </motion.div>
+                </m.div>
               ) : (
                 <form onSubmit={handleContactSubmit} className="space-y-6">
                   <div className="grid md:grid-cols-2 gap-6">
@@ -1116,6 +1148,7 @@ export default function App() {
                       <input
                         required
                         name="name"
+                        maxLength={100}
                         type="text"
                         placeholder="Seu nome"
                         className="w-full bg-zinc-900 border border-white/5 rounded-2xl px-6 py-4 outline-none focus:border-primary transition-colors text-white"
@@ -1126,6 +1159,7 @@ export default function App() {
                       <input
                         required
                         name="email"
+                        maxLength={254}
                         type="email"
                         placeholder="seu@email.com"
                         className="w-full bg-zinc-900 border border-white/5 rounded-2xl px-6 py-4 outline-none focus:border-primary transition-colors text-white"
@@ -1137,11 +1171,22 @@ export default function App() {
                     <textarea
                       required
                       name="message"
+                      maxLength={5000}
                       placeholder="Como posso ajudar seu projeto?"
                       rows={6}
                       className="w-full bg-zinc-900 border border-white/5 rounded-2xl px-6 py-4 outline-none focus:border-primary transition-colors text-white resize-none"
                     />
                   </div>
+                  {/* Honeypot anti-spam: invisível para pessoas */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                    <label htmlFor="website">Não preencha este campo</label>
+                    <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
+                  {formError && (
+                    <p role="alert" className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3">
+                      {formError}
+                    </p>
+                  )}
                   <button
                     disabled={formState === 'loading'}
                     className="w-full bg-primary hover:bg-blue-600 transition-all duration-300 text-white py-5 rounded-2xl font-bold text-xl cursor-pointer hover:shadow-2xl hover:shadow-primary/30 transition-all flex items-center justify-center space-x-3 disabled:opacity-70"
@@ -1157,7 +1202,7 @@ export default function App() {
                   </button>
                 </form>
               )}
-            </motion.div>
+            </m.div>
           </div>
 
         </section>
@@ -1168,8 +1213,12 @@ export default function App() {
             <div className="flex flex-col items-center md:items-start group cursor-default">
               <div className="flex items-center">
                 <img
-                  src="./assets/logositecode.png"
-                  alt="DevFront Logo"
+                  src="/assets/logo.webp"
+                  alt="Logo Alefecode"
+                  width={112}
+                  height={108}
+                  loading="lazy"
+                  decoding="async"
                   className="h-9 w-auto object-contain shrink-0"
                 />
                 <div className="mx-2 h-[1px] h-4 bg-zinc-800" />
@@ -1210,14 +1259,14 @@ export default function App() {
         </footer>
          <AnimatePresence>
         {selectedTestimonial && (
-          <motion.div 
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-xl"
             onClick={() => setSelectedTestimonial(null)}
           >
-            <motion.div 
+            <m.div
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
@@ -1238,17 +1287,18 @@ export default function App() {
               {/* Large Image Preview */}
               <div className="relative w-full max-h-[75vh] bg-black flex items-center justify-center overflow-hidden p-2">
                 <img 
-                  src={selectedTestimonial.image} 
-                  alt="Visualização da imagem" 
+                  src={selectedTestimonial.image}
+                  alt={`Resultado de performance do projeto de ${selectedTestimonial.name} (ampliado)`}
                   className="w-full h-full max-h-[75vh] object-contain rounded-lg"
                 />
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
         
       </div>
-    </>
+    </MotionConfig>
+    </LazyMotion>
   );
 }
