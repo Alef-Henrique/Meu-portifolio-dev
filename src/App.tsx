@@ -347,16 +347,34 @@ const SectionHeading = ({ children, subtitle }: { children: ReactNode, subtitle?
   </div>
 );
 const GlobalVideoBackground = () => {
-  // O vídeo só é carregado em telas médias/grandes, sem "reduzir movimento" e sem economia de dados.
-  // Nos demais casos fica apenas a imagem estática (poster).
+  // O vídeo é carregado em qualquer tela (inclusive com economia de dados), exceto quando
+  // o usuário pede "reduzir movimento". A imagem estática fica sempre por baixo como fallback.
   const [showVideo, setShowVideo] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const wideScreen = window.matchMedia("(min-width: 768px)").matches;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setShowVideo(wideScreen && !reducedMotion && !connection?.saveData);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setShowVideo(!reducedMotion.matches);
+    update();
+    reducedMotion.addEventListener("change", update);
+    return () => reducedMotion.removeEventListener("change", update);
   }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!showVideo || !video) return;
+
+    // iOS/Safari só permitem autoplay de vídeo mudo; o React não escreve o atributo "muted"
+    // no HTML, então ele é garantido aqui antes de tentar reproduzir.
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+
+    // Se o navegador bloquear a reprodução (ex.: modo de pouca energia no iOS),
+    // remove o vídeo e mantém a imagem estática.
+    video.play().catch(() => setShowVideo(false));
+  }, [showVideo]);
 
   return (
     <div className="fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
@@ -368,15 +386,19 @@ const GlobalVideoBackground = () => {
       />
       {showVideo && (
         <video
+          ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
+          disablePictureInPicture
+          disableRemotePlayback
           preload="auto"
           poster="/assets/video-bg-poster.webp"
-          className="absolute inset-0 w-full h-full object-cover"
+          onError={() => setShowVideo(false)}
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
         >
-          <source src="/assets/video-bg.mp4" type="video/mp4" />
+          <source src="/assets/video-bg.mp4" type="video/mp4" onError={() => setShowVideo(false)} />
         </video>
       )}
 
