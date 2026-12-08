@@ -3,7 +3,7 @@
 //
 // A URL também pode vir da variável de ambiente SITE_URL (ex.: nas configurações da Vercel).
 export const SITE = {
-  url: (process.env.SITE_URL || "https://SEU-DOMINIO.com.br").replace(/\/$/, ""),
+  url: (process.env.SITE_URL || "https://alefecode.com.br").replace(/\/$/, ""),
   name: "Alefe Henrique",
   title: "Alefe Henrique | Desenvolvedor Front-End React & TypeScript",
   description:
