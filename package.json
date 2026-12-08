@@ -34,23 +34,22 @@
     "@vercel/node": "^38.0.0",
     "@vitejs/plugin-react": "^5.2.0",
     "tailwindcss": "^4.3.5",
-    "tsx": "^4.21.0",
+    "tsx": "^4.23.15",
     "typescript": "~5.8.2",
     "vite": "^6.4.6"
   },
-"overrides": {
-  "@fastify/busboy": "3.2.7",
-  "@vercel/static-config": {
-    "ajv": "8.20.0"
-  },
-  "@vercel/node": {
-    "path-to-regexp": "6.3.0"
-  },
-  "undici": "6.29.2",
-  "esbuild": "0.28.2",
-  "glob": "15.0.3",
-  "minimatch": "11.0.12",
-  "qs": "6.17.1",
-  "tar": "8.1.5"
-}
+  "overrides": {
+    "@fastify/busboy": "3.2.7",
+    "@vercel/static-config": {
+      "ajv": "8.20.0"
+    },
+    "@vercel/node": {
+      "path-to-regexp": "6.3.0"
+    },
+    "undici": "6.29.2",
+    "glob": "15.0.3",
+    "minimatch": "11.0.12",
+    "qs": "6.17.1",
+    "tar": "8.1.5"
+  }
 }
