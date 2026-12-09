@@ -1,90 +1,45 @@
-import nodemailer from "nodemailer";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import {
+  ContactConfigError,
+  getClientIp,
+  isHoneypotFilled,
+  isRateLimited,
+  sendContactEmail,
+  validateContact,
+} from "./_lib/contact.js";
 
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (char) => {
-    const entities: Record<string, string> = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
-    };
-
-    return entities[char];
-  });
-}
-
-export default async function handler(
-  req: VercelRequest,
-  res: VercelResponse
-) {
+export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
-    return res.status(405).json({ message: "Method not allowed" });
+    res.setHeader("Allow", "POST");
+    return res.status(405).json({ error: "Método não permitido." });
   }
 
-  const { name, email, message } = req.body ?? {};
+  // Robô preencheu o campo isca: responde sucesso sem enviar nada.
+  if (isHoneypotFilled(req.body)) {
+    return res.status(200).json({ success: true });
+  }
 
-  if (
-    typeof name !== "string" ||
-    typeof email !== "string" ||
-    typeof message !== "string" ||
-    !name.trim() ||
-    !email.trim() ||
-    !message.trim()
-  ) {
-    return res.status(400).json({
-      error: "Preencha todos os campos corretamente.",
+  const ip = getClientIp(req.headers, req.socket?.remoteAddress);
+  if (isRateLimited(ip)) {
+    return res.status(429).json({
+      error: "Muitas mensagens em pouco tempo. Tente novamente em alguns minutos.",
     });
   }
 
-  if (
-    name.length > 100 ||
-    email.length > 254 ||
-    message.length > 5000 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-  ) {
-    return res.status(400).json({
-      error: "Dados inválidos ou acima do limite permitido.",
-    });
-  }
-
-  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-    console.error("Credenciais de e-mail não configuradas.");
-    return res.status(500).json({
-      error: "Serviço de e-mail indisponível.",
-    });
+  const result = validateContact(req.body);
+  if (result.ok === false) {
+    return res.status(400).json({ error: result.error });
   }
 
   try {
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    });
-
-    await transporter.sendMail({
-      from: `"Portfólio - ${name.trim()}" <${process.env.EMAIL_USER}>`,
-      to: process.env.EMAIL_USER,
-      replyTo: email.trim(),
-      subject: "Nova mensagem do site",
-      text: `Nome: ${name.trim()}\nEmail: ${email.trim()}\nMensagem: ${message.trim()}`,
-      html: `
-        <h2>Nova mensagem</h2>
-        <p><b>Nome:</b> ${escapeHtml(name.trim())}</p>
-        <p><b>Email:</b> ${escapeHtml(email.trim())}</p>
-        <p><b>Mensagem:</b></p>
-        <p>${escapeHtml(message.trim()).replace(/\n/g, "<br>")}</p>
-      `,
-    });
-
+    await sendContactEmail(result.data);
     return res.status(200).json({ success: true });
   } catch (error) {
-    console.error("Erro ao enviar e-mail:", error);
-    return res.status(500).json({
-      error: "Erro ao enviar email",
-    });
+    if (error instanceof ContactConfigError) {
+      console.error(error.message);
+      return res.status(500).json({ error: "Serviço de e-mail indisponível." });
+    }
+    console.error("Erro ao enviar e-mail:", error instanceof Error ? error.message : error);
+    return res.status(500).json({ error: "Erro ao enviar e-mail." });
   }
 }
