@@ -77,14 +77,15 @@ async function optimizeImages() {
 }
 
 async function optimizeLogo() {
-  const src = path.join(ASSETS, "logositecode.png");
+  // Original da logo (fora de public/, não é publicado)
+  const src = "assets-src/logo.png";
   if (!existsSync(src)) return;
   const trimmed = await sharp(src).trim().toBuffer();
 
   // Logo do header/footer: exibida com 36px de altura -> 108px cobre telas 3x
   const logo = path.join(ASSETS, "logo.webp");
   await sharp(trimmed).resize({ height: 108 }).webp({ quality: 90, effort: 6 }).toFile(logo);
-  console.log(`logositecode.png (${kb(src)}) -> logo.webp (${kb(logo)})`);
+  console.log(`assets-src/logo.png (${kb(src)}) -> logo.webp (${kb(logo)})`);
 
   // Favicons
   const icon = (size) =>
@@ -95,12 +96,14 @@ async function optimizeLogo() {
   await sharp(trimmed)
     .resize(140, 140, { fit: "contain", background: "#0a0a0a" })
     .extend({ top: 20, bottom: 20, left: 20, right: 20, background: "#0a0a0a" })
+    .flatten({ background: "#0a0a0a" })
     .png()
     .toFile(path.join(PUBLIC, "apple-touch-icon.png"));
   console.log("favicons gerados em public/");
 
   // Imagem de compartilhamento (LinkedIn, WhatsApp, X): 1200x630
-  const logoOg = await sharp(trimmed).resize({ height: 340 }).png().toBuffer();
+  const logoOg = await sharp(trimmed).resize({ height: 310 }).png().toBuffer();
+  const { width: logoOgWidth = 0 } = await sharp(logoOg).metadata();
   const text = Buffer.from(`
     <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -117,7 +120,7 @@ async function optimizeLogo() {
     </svg>`);
   const og = path.join(PUBLIC, "og-image.jpg");
   await sharp(text)
-    .composite([{ input: logoOg, left: 780, top: 145 }])
+    .composite([{ input: logoOg, left: 1200 - 70 - logoOgWidth, top: 160 }])
     .jpeg({ quality: 85, mozjpeg: true })
     .toFile(og);
   console.log(`og-image.jpg (${kb(og)})`);

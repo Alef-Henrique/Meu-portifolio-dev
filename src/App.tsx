@@ -454,7 +454,7 @@ const Navbar = () => {
             <img
               src="/assets/logo.webp"
               alt="Logo Alefecode"
-              width={112}
+              width={136}
               height={108}
               fetchPriority="high"
               className="h-9 w-auto object-contain shrink-0"
@@ -1237,7 +1237,7 @@ export default function App() {
                 <img
                   src="/assets/logo.webp"
                   alt="Logo Alefecode"
-                  width={112}
+                  width={136}
                   height={108}
                   loading="lazy"
                   decoding="async"
