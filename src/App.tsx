@@ -149,6 +149,21 @@ const PROJECTS: Project[] = [
     tech: ["React", "TypeScript", "Tailwind CSS", "GSAP", "Framer Motion"],
     link: "https://www.descomplicandoaprovacoes.com.br/",
     github: "#",
+  },
+    {
+    id: "progressaocaxias",
+    title: "Progressão Caxias",
+    description:
+      "Projeto desenvolvido para colégio e curso preparatório.",
+    image: "/assets/prog-caxias.png",
+    category: "Site Institucional",
+    problem:
+      "Criar uma presença digital profissional que transmitisse credibilidade, destacasse os serviços oferecidos e proporcionasse uma experiência moderna para potenciais clientes.",
+    result:
+      "Desenvolvimento de uma interface responsiva, com animações avançadas utilizando GSAP e Framer Motion, navegação intuitiva, otimização para SEO e foco em performance e conversão.",
+    tech: ["React", "TypeScript", "Tailwind CSS"],
+    link: "https://www.progressaocaxias.com.br/",
+    github: "#",
   }
 
 ];
@@ -467,7 +482,7 @@ const Navbar = () => {
               </span>
 
               <span className="text-[9px] tracking-[0.25em] uppercase text-zinc-500">
-                DEV-FRONT
+               Web Designer
               </span>
             </div>
 
@@ -717,13 +732,6 @@ export default function App() {
               transition={{ duration: 0.8 }}
               className="flex justify-center mb-8"
             >
-              <div className="px-4 py-2 bg-zinc-900/50 backdrop-blur rounded-full border border-white/5 text-blue-500 text-xs font-bold uppercase tracking-widest flex items-center space-x-2">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary hover:bg-blue-600 transition-all duration-300 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary hover:bg-blue-600 transition-all duration-300"></span>
-                </span>
-                <span>Disponível para projetos</span>
-              </div>
             </m.div>
 
             <m.h1

@@ -5,7 +5,7 @@
 export const SITE = {
   url: (process.env.SITE_URL || "https://alefecode.com.br").replace(/\/$/, ""),
   name: "Alefe Henrique",
-  title: "Alefe Henrique | Desenvolvedor Front-End React & TypeScript",
+  title: "Alefe Code",
   description:
     "Portfólio de Alefe Henrique, desenvolvedor front-end especializado em React, TypeScript e Tailwind CSS. Sites e landing pages rápidos, responsivos e focados em conversão.",
   jobTitle: "Desenvolvedor Front-End",
@@ -17,4 +17,4 @@ export const SITE = {
   ],
 } as const;
 
-export const SITE_URL_PLACEHOLDER = "https://SEU-DOMINIO.com.br";
+export const SITE_URL_PLACEHOLDER = "https://alefecode.com.br";
