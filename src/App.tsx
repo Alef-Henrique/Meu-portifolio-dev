@@ -431,7 +431,6 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { label: "Sobre", id: "sobre" },
     { label: "Skills", id: "skills" },
     { label: "Projetos", id: "projetos" },
     { label: "Depoimentos", id: "depoimentos" },
