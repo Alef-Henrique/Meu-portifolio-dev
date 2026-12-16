@@ -1,16 +1,4 @@
-// Otimiza as mídias de public/assets: converte imagens para WebP no tamanho de exibição,
-// gera favicons e imagem de compartilhamento (Open Graph) e recomprime o vídeo de fundo.
-//
-// Uso: npm run optimize:media
-// Para otimizar uma imagem nova, coloque o original em public/assets, adicione uma entrada
-// em IMAGES e rode o script. Os originais NÃO são apagados; remova-os depois de conferir.
-//
-// Vídeo: o ffmpeg NÃO é dependência do projeto (evita baixar ~70 MB a cada npm install
-// e no build da Vercel). Ele só é necessário para recomprimir vídeos e é procurado em:
-//   1. variável de ambiente FFMPEG_PATH (caminho do executável);
-//   2. comando "ffmpeg" no PATH  (Windows: winget install Gyan.FFmpeg);
-//   3. pacote "ffmpeg-static", se instalado só localmente: npm install --no-save ffmpeg-static
-// Sem ffmpeg, as imagens são otimizadas normalmente e o vídeo é pulado com um aviso.
+
 import { execFileSync } from "node:child_process";
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
@@ -78,14 +66,22 @@ async function optimizeImages() {
 
 async function optimizeLogo() {
   // Original da logo (fora de public/, não é publicado)
-  const src = "assets-src/logo.png";
+  const src = "assets-src/logo2027.png";
   if (!existsSync(src)) return;
   const trimmed = await sharp(src).trim().toBuffer();
 
   // Logo do header/footer: exibida com 36px de altura -> 108px cobre telas 3x
   const logo = path.join(ASSETS, "logo.webp");
   await sharp(trimmed).resize({ height: 108 }).webp({ quality: 90, effort: 6 }).toFile(logo);
-  console.log(`assets-src/logo.png (${kb(src)}) -> logo.webp (${kb(logo)})`);
+  console.log(`assets-src/logo2027.png (${kb(src)}) -> logo.webp (${kb(logo)})`);
+
+  // Texto da logo ("AlefeCode"): exibido com 20px de altura -> 60px cobre telas 3x
+  const textSrc = "assets-src/logo-texto.webp";
+  if (existsSync(textSrc)) {
+    const textOut = path.join(ASSETS, "logo-texto.webp");
+    await sharp(textSrc).trim().resize({ height: 60 }).webp({ quality: 90, effort: 6 }).toFile(textOut);
+    console.log(`${textSrc} (${kb(textSrc)}) -> logo-texto.webp (${kb(textOut)})`);
+  }
 
   // Favicons
   const icon = (size) =>
