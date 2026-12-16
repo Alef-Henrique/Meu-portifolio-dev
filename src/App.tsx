@@ -468,8 +468,8 @@ const Navbar = () => {
             {/* Logo */}
             <img
               src="/assets/logo.webp"
-              alt="Logo Alefecode"
-              width={136}
+              alt=""
+              width={130}
               height={108}
               fetchPriority="high"
               className="h-9 w-auto object-contain shrink-0"
@@ -477,13 +477,14 @@ const Navbar = () => {
 
             {/* Texto */}
             <div className="flex flex-col justify-center leading-none">
-              <span className="text-sm font-black tracking-[0.25em] uppercase text-zinc-100 transition-colors duration-300 group-hover:text-blue-500">
-                Alefecode
-              </span>
-
-              <span className="text-[9px] tracking-[0.25em] uppercase text-zinc-500">
-               Web Designer
-              </span>
+              <img
+                src="/assets/logo-texto.webp"
+                alt="Alefe Code"
+                width={370}
+                height={60}
+                fetchPriority="high"
+                className="h-5 w-auto object-contain"
+              />
             </div>
 
             {/* Glow */}
@@ -1244,8 +1245,8 @@ export default function App() {
               <div className="flex items-center">
                 <img
                   src="/assets/logo.webp"
-                  alt="Logo Alefecode"
-                  width={136}
+                  alt=""
+                  width={130}
                   height={108}
                   loading="lazy"
                   decoding="async"
@@ -1254,9 +1255,15 @@ export default function App() {
                 <div className="mx-2 h-[1px] h-4 bg-zinc-800" />
 
                 <div className="flex flex-col justify-center leading-none">
-                  <span className="text-sm font-black tracking-[0.25em] uppercase text-zinc-100 transition-colors duration-300 group-hover:text-blue-500">
-                    Alefecode
-                  </span>
+                  <img
+                    src="/assets/logo-texto.webp"
+                    alt="Alefe Code"
+                    width={370}
+                    height={60}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-5 w-auto object-contain mb-1"
+                  />
 
                   <span className="text-[9px] tracking-[0.25em] uppercase text-zinc-500">
                     DEV-FRONT
